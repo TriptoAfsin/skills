@@ -1,8 +1,8 @@
 ---
 name: lean-flow
-description: House rules for the dev loop around the code - GitHub CLI (PRs, releases, CI, advisories), verification and E2E (playwright-cli, agent-browser or the user's browser tool), Railway, Cloudflare wrangler, Supabase and any other platform CLI (pick the user's tool, sort read/write/destructive, pin the target, dry-run first, secrets by name only), reusing existing components, functions and the design system before creating new ones, cleaning up dev servers, browsers and containers, and a configurable Done / Left / Blocked summary at the end. Use when running gh or any platform CLI, opening a PR or release, checking CI, verifying a change in the browser, writing or running E2E tests, deploying, choosing which tool to use, writing or changing code in an existing codebase, finishing a task that started servers or containers, wrapping up any dev task, or when the user asks to update this skill.
+description: House rules for the dev loop around the code - GitHub CLI (PRs, releases, CI, advisories), verification and E2E (playwright-cli, agent-browser or the user's browser tool), Railway, Cloudflare wrangler, Supabase and any other platform CLI (pick the user's tool, sort read/write/destructive, pin the target, dry-run first, secrets by name only), reusing existing components, functions and the design system before creating new ones, cleaning up dev servers, browsers and containers, and a configurable Done / Left / Blocked summary at the end. Use when running gh or any platform CLI (Vercel, Stripe, EAS), opening a PR or release, checking CI, verifying a change in the browser, writing or running E2E tests, deploying, setting env vars or secrets, reading logs, running migrations, choosing which tool to use, writing or changing code in an existing codebase, finishing a task that started servers or containers, wrapping up any dev task, or when the user asks to update this skill.
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # lean-flow
