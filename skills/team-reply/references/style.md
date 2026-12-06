@@ -6,7 +6,8 @@
 - **Greeting:** `Salam @Name,` followed by one short line of context on the same line.
 - **Body:** bullets that start with a **bold label**, then one or two plain sentences each. A single point goes
   without bullets.
-- **Closing:** one friendly, practical line ("Shout if anything looks off.", "I'll check back at 4.").
+- **Closing:** one friendly, practical line ("Let me know if anything needs changing.", "I'll check back at 4.").
+  Never "shout" in any form ("Shout if…", "give me a shout").
 - **No emojis.** No exclamation marks unless the thread is casual.
 - **Length budgets:**
 

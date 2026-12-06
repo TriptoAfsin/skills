@@ -2,7 +2,7 @@
 name: team-reply
 description: Draft replies and updates for teammates, managers and clients - collect the conversation first (Slack thread, pasted Teams or WhatsApp chat, email, screenshot), answer every question in order, write it in a configurable house style (default - short, to the point, within a length budget per platform) and format it for Slack, Microsoft Teams, WhatsApp, email or a plain text/SMS. Drafts only, never sends unless asked. Use whenever drafting a reply, message, update or announcement someone will paste or send, or when the user says "reply to", "for Slack", "Teams message", "WhatsApp", "email", "text", or asks to reformat a draft for another app, or when the user asks to update this skill.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Team reply
