@@ -1,6 +1,8 @@
 ---
 name: lean-flow
-description: House conventions for the dev loop around the code - GitHub CLI (repos across several orgs, PRs, releases, CI runs, advisories), verification and E2E testing (playwright-cli, agent-browser or whichever browser tool the user prefers), Railway CLI deploys and variables, Cloudflare wrangler (Workers, Pages, D1, R2, KV, secrets), Supabase CLI (local stack, migrations, --remote, secrets, edge functions), choosing between tools by detecting the user's and repo's preference, safe use of any other platform CLI (vercel, stripe, eas, cloud CLIs - sort read/write/destructive, pin the target, dry-run first, secrets by name only), reusing existing components, functions, classes and the design system before creating new ones, and cleaning up dev servers, browsers and Docker containers afterwards, then ending with a configurable Done / Left / Blocked status summary. Use when running gh, opening a PR or release, checking CI, verifying a change in the browser, writing or running E2E tests, deploying or inspecting a Railway service, running wrangler, supabase or any other platform CLI, choosing which tool to use for a job, writing or changing code in an existing codebase (search for an existing component, function or class first), finishing a task that started servers or containers, or wrapping up any dev task with a status summary.
+description: House conventions for the dev loop around the code - GitHub CLI (repos across several orgs, PRs, releases, CI runs, advisories), verification and E2E testing (playwright-cli, agent-browser or whichever browser tool the user prefers), Railway CLI deploys and variables, Cloudflare wrangler (Workers, Pages, D1, R2, KV, secrets), Supabase CLI (local stack, migrations, --remote, secrets, edge functions), choosing between tools by detecting the user's and repo's preference, safe use of any other platform CLI (vercel, stripe, eas, cloud CLIs - sort read/write/destructive, pin the target, dry-run first, secrets by name only), reusing existing components, functions, classes and the design system before creating new ones, and cleaning up dev servers, browsers and Docker containers afterwards, then ending with a configurable Done / Left / Blocked status summary. Use when running gh, opening a PR or release, checking CI, verifying a change in the browser, writing or running E2E tests, deploying or inspecting a Railway service, running wrangler, supabase or any other platform CLI, choosing which tool to use for a job, writing or changing code in an existing codebase (search for an existing component, function or class first), finishing a task that started servers or containers, or wrapping up any dev task with a status summary, or when the user asks to update this skill.
+metadata:
+  version: "1.1.0"
 ---
 
 # lean-flow
@@ -43,3 +45,9 @@ These are the house rules. The command details live in the vendor skills (`playw
    of a new one. Create new only when nothing fits, and say why ([reuse.md](references/reuse.md)).
 10. **Respect the design system.** If the repo has one (components, tokens, theme, `DESIGN.md`), build with it: no
     hard-coded colours or sizes where a token exists, no second UI library for what it already covers.
+
+## Updating this skill
+
+This file has a `metadata.version`. When the user asks to update the skill, or a step here refers to something that
+doesn't exist any more, run `npx skills update lean-flow -g -y` (installed per project: `-p` instead of `-g`), then
+read the new `SKILL.md` and go on with it. Changes load fully in the next session.

@@ -1,6 +1,8 @@
 ---
 name: before-after
-description: Before/after screenshots with annotations and markup - capture both states the same way with whatever browser or device tool is available, then render one clean PNG with numbered, color-coded boxes, circles, arrows, highlights, callout labels, redaction of private data and a plain-words legend. Also annotates a single screenshot ("where to click"). Use when the user asks for before/after screenshots, a visual changelog, "show what changed", an annotated or marked-up screenshot, or when reporting a visible UI change to a client, the team or a PR.
+description: Before/after screenshots with annotations and markup - capture both states the same way with whatever browser or device tool is available, then render one clean PNG with numbered, color-coded boxes, circles, arrows, highlights, callout labels, redaction of private data and a plain-words legend. Also annotates a single screenshot ("where to click"). Use when the user asks for before/after screenshots, a visual changelog, "show what changed", an annotated or marked-up screenshot, or when reporting a visible UI change to a client, the team or a PR, or when the user asks to update this skill.
+metadata:
+  version: "1.1.0"
 ---
 
 # Before/after screenshots
@@ -53,3 +55,9 @@ Any numbered mark can also carry a `label`, a short callout drawn on the image i
 - **Redact** emails, names, phone numbers, addresses, tokens and customer data unless the recipient owns them.
 - Keep the shots out of git unless asked: a drafts folder (for example `.messages/shots/YYYY-MM-DD-<slug>/`,
   git-ignored) or the scratchpad.
+
+## Updating this skill
+
+This file has a `metadata.version`. When the user asks to update the skill, or a step here refers to something that
+doesn't exist any more, run `npx skills update before-after -g -y` (installed per project: `-p` instead of `-g`), then
+read the new `SKILL.md` and go on with it. Changes load fully in the next session.

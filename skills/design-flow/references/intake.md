@@ -10,8 +10,9 @@ say which answer you took from where. Each answer can change or remove the next 
 | 2 | **Who uses it, and what's the one action?** | Offer 2–3 concrete audience + action pairs inferred from the brief (e.g. "Landlords · book a call") | The product's docs or AGENTS.md say so |
 | 3 | **Tone: pick an extreme** | hallmark's list: editorial · modern-minimal · atmospheric · playful (plus brutalist, luxury, technical, austere when they fit). "Clean and modern" is not a tone | An established design system fixes it |
 | 4 | **Any references?** | "I'll paste a URL or screenshot" · "Use the existing site" · "No references, surprise me" | Already attached (then ask: study it, or treat it as loose inspiration?) |
-| 5 | **Must-haves and no-gos** | Common ones for the brief (dark mode, Bangla support, a specific brand colour, no stock photos, must work at 390 px) | Nothing is likely to be ruled in or out |
-| 6 | **How many directions?** | 3 directions (Recommended) · 2 directions · 1 refined direction (when the system is fixed) | The system is fixed: then default to 2 layout variants |
+| 5 | **Where is it used most?** | Mostly phones (design phone-first) · Mostly desktop · Both equally (Recommended when unknown) · Also tablets or big screens (dashboards, kiosks) | Analytics, the brief or the existing product make it clear |
+| 6 | **Must-haves and no-gos** | Common ones for the brief (dark mode, Bangla support, a specific brand colour, no stock photos, must work one-handed on a phone) | Nothing is likely to be ruled in or out |
+| 7 | **How many directions?** | 3 directions (Recommended) · 2 directions · 1 refined direction (when the system is fixed) | The system is fixed: then default to 2 layout variants |
 
 ## "Go ahead" or no answer
 
@@ -20,5 +21,5 @@ editorial tone, no references"), and move on to the directions. Don't ask again.
 
 ## After intake
 
-Write a five-line brief (what, who, action, tone, constraints) at the top of the Artifact so the user sees what the
+Write a six-line brief (what, who, action, tone, primary devices, constraints) at the top of the Artifact so the user sees what the
 directions are answering.

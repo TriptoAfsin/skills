@@ -1,6 +1,8 @@
 ---
 name: design-flow
-description: Run a UI design from brief to shipped code in a fixed order - ask the intake questions one at a time, mock up two or three distinct directions as a live Artifact, let the user choose, lock the chosen system into DESIGN.md, then build, polish and verify. Orchestrates hallmark first (direction, anti-slop, DESIGN.md; installed automatically if missing), frontend-design (implementation), emil-design-eng and make-interfaces-feel-better (polish and motion). Use when designing or redesigning a page, screen, flow, landing page, dashboard or component, when the user says "design", "mock up", "prototype", "redesign" or "make it look good", or before writing any new UI.
+description: Run a UI design from brief to shipped code in a fixed order - ask the intake questions one at a time, mock up two or three distinct directions as a live Artifact, let the user choose, lock the chosen system into DESIGN.md, then build, polish and verify. Every direction is designed for phone, tablet and desktop, and each screen size (360 to 1920, plus phone landscape) is checked in a real browser with playwright-cli, agent-browser or the user's own browser tool. Orchestrates hallmark first (direction, anti-slop, DESIGN.md; installed automatically if missing), frontend-design (implementation), emil-design-eng and make-interfaces-feel-better (polish and motion). Use when designing or redesigning a page, screen, flow, landing page, dashboard or component, when the user says "design", "mock up", "prototype", "redesign", "make it look good", "make it responsive" or "fix it on mobile", before writing any new UI, or when the user asks to update this skill.
+metadata:
+  version: "1.1.0"
 ---
 
 # design-flow
@@ -16,6 +18,7 @@ Nothing reaches the codebase until the user has seen it and picked it. The order
 | 4 | The user chooses, then iterate on the same Artifact | question UI | below |
 | 5 | Lock the system into `DESIGN.md` | `hallmark` "lock the system" | below |
 | 6–8 | Build → polish → verify | `frontend-design`, `emil-design-eng`, `make-interfaces-feel-better`, `lean-flow` | [references/handoff.md](references/handoff.md) |
+| 2–8 | Responsive: phone, tablet, desktop in every step, checked with a browser CLI | `playwright-cli` / `agent-browser` / the user's tool | [references/responsive.md](references/responsive.md) |
 
 ## Skills it hands off to: check, install if missing
 
@@ -49,7 +52,8 @@ Tell the user in one line what you found, so they don't get asked about things t
 Follow hallmark's design flow (genre → macrostructure → theme → slop test) to produce **two or three directions that
 differ on at least two axes** (macrostructure, tone, palette, type). Three near-identical variants waste the step.
 If the user gave a URL or screenshot, run `hallmark study` on it first and make one direction from its DNA.
-Label each direction with hallmark's preview bullets (macrostructure, theme, sections, motion).
+Label each direction with hallmark's preview bullets (macrostructure, theme, sections, motion) plus one **reflow** line:
+what stacks, collapses or hides on phone and tablet ([references/responsive.md](references/responsive.md)).
 
 ## 4. Choose
 
@@ -68,4 +72,14 @@ do/don't). If `DESIGN.md` already exists, propose the diff and apply it only on 
   own gate bundles three. Skip any question the repo or brief already answers. "Go ahead" means infer the rest and say what you picked.
 - Mock-ups use **real content** from the brief or repo, never lorem ipsum.
 - Never edit code before step 4 has a choice. Before editing, list the files you'll create or modify (hallmark's safety rail). Deletions need a yes.
+- **Responsive is part of the design, not a final check.** Each direction is mocked up at phone, tablet and desktop,
+  and the mock-ups are rendered with a browser CLI at those sizes before the Artifact is published (step 3). After the
+  build, the full viewport matrix is checked at step 8. Never call a design done with an unchecked viewport, and if no
+  browser tool can run, say which viewports weren't checked.
 - For established products, finish with a `before-after` image.
+
+## Updating this skill
+
+This file has a `metadata.version`. When the user asks to update the skill, or a step here refers to something that
+doesn't exist any more, run `npx skills update design-flow -g -y` (installed per project: `-p` instead of `-g`), then
+read the new `SKILL.md` and go on with it. Changes load fully in the next session.

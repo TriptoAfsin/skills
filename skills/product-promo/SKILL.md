@@ -1,6 +1,8 @@
 ---
 name: product-promo
-description: Make a short product promo video (20-45 s, music-led) from real captures of the product, in one or several aspect ratios - 16x9, 9x16, 1x1, 4x5 or custom - that all keep the same feel. Brief one question at a time, three storylines to pick from, a locked SPEC, live footage with a camera and cursor that follow the recorded clicks, a title plate per shot, brand-colour reveal, claim and end card, then each format recomposed rather than cropped. Built on HyperFrames. Use when the user wants a promo, launch, teaser or social video for an app, site, CLI or product, or wants an existing promo cut for another platform or aspect ratio.
+description: Make a short product promo video (20-45 s, music-led) from real captures of the product, in one or several aspect ratios - 16x9, 9x16, 1x1, 4x5 or custom - that all keep the same feel. Brief one question at a time, three storylines to pick from, a locked SPEC, live footage with a camera and cursor that follow the recorded clicks, a title plate per shot, brand-colour reveal, claim and end card, then each format recomposed rather than cropped. Built on HyperFrames. Use when the user wants a promo, launch, teaser or social video for an app, site, CLI or product, or wants an existing promo cut for another platform or aspect ratio, or when the user asks to update this skill.
+metadata:
+  version: "1.1.0"
 ---
 
 # product-promo
@@ -53,3 +55,9 @@ promo/
 - No voiceover unless asked. Music, clicks on real clicks, a whoosh on the reveal and the end card, one riser into the payoff.
 - Snapshot and look at each format before rendering. A passing `check` doesn't show how it looks.
 - Stop the preview server when finished, and don't commit renders or recordings unless asked.
+
+## Updating this skill
+
+This file has a `metadata.version`. When the user asks to update the skill, or a step here refers to something that
+doesn't exist any more, run `npx skills update product-promo -g -y` (installed per project: `-p` instead of `-g`), then
+read the new `SKILL.md` and go on with it. Changes load fully in the next session.

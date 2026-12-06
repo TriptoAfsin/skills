@@ -8,7 +8,7 @@ Agent skills I use every day, packaged so any agent that supports the open
 | Skill | What it does |
 |---|---|
 | [`lean-flow`](skills/lean-flow) | The dev loop around the code: GitHub CLI, verification and E2E with playwright-cli, Railway deploys and variables, safe use of any other platform CLI, reusing existing components, functions and the design system before creating new ones, cleaning up dev servers, browsers and Docker containers afterwards, and a configurable Done / Left / Blocked summary at the end |
-| [`design-flow`](skills/design-flow) | UI design from brief to code: intake questions one at a time, two or three directions mocked up as a live Artifact, you pick, the system gets locked into `DESIGN.md`, then build, polish and verify. Hallmark first, and missing handoff skills get installed |
+| [`design-flow`](skills/design-flow) | UI design from brief to code: intake questions one at a time, two or three directions mocked up as a live Artifact, you pick, the system gets locked into `DESIGN.md`, then build, polish and verify. Responsive from the first mock-up, with every screen size (360 to 1920) checked by playwright-cli or agent-browser. Hallmark first, and missing handoff skills get installed |
 | [`before-after`](skills/before-after) | Before/after (or single) screenshots with numbered boxes, circles, arrows, highlights, callouts, redaction and a legend, rendered into one PNG with any capture tool |
 | [`product-promo`](skills/product-promo) | A 20–45 s product promo from real captures, in 16:9, 9:16, 1:1, 4:5 or custom, all with the same feel. Three storylines to pick from, a locked SPEC, a camera that follows the recorded clicks, each format recomposed (HyperFrames) |
 | [`team-reply`](skills/team-reply) | Collect the thread, answer every question in order, write in a configurable style (default: short, with a word budget per platform), format for Slack, Teams, WhatsApp, email or text. Drafts only |
@@ -24,7 +24,8 @@ npx skills add TriptoAfsin/skills --skill lean-flow        # current project onl
 
 Or by hand: copy `skills/lean-flow/` into `~/.claude/skills/` (Claude Code) or your agent's skills folder.
 
-Update later with `npx skills update -g`.
+Update later with `npx skills update -g`, or one skill with `npx skills update design-flow -g`. Each skill carries a
+`metadata.version` in its frontmatter and knows how to update itself: ask the agent to "update this skill".
 
 ## lean-flow
 
@@ -76,15 +77,19 @@ My design process as a skill. **Nothing reaches the codebase until I've seen it 
 
 ```
 0 pre-flight      read DESIGN.md / tokens / components; established system = fixed palette and type
-1 intake          what · who + one action · tone · references · must-haves · how many directions
+1 intake          what · who + one action · tone · references · main devices · must-haves · how many directions
                   (one question at a time, recommended option first)
-2 directions      2–3 that differ on at least two axes, via hallmark (study any reference URL or screenshot first)
-3 artifact        one live page: brief, A/B/C switcher, desktop + 390 px frames, why / trade-off per direction
+2 directions      2–3 that differ on at least two axes, via hallmark (study any reference URL or screenshot first),
+                  each with a reflow plan for phone and tablet
+3 artifact        one live page: brief, A/B/C switcher, phone / tablet / desktop iframes (real media queries),
+                  why / trade-off per direction; mock-ups checked in a browser CLI before publishing
 4 choose          pick, mix or comment; republish to the same URL; at most two rounds
 5 lock            chosen system → DESIGN.md
-6 build           frontend-design + the repo's own tokens and components
+6 build           frontend-design + the repo's own tokens and components, mobile-first
 7 polish          emil-design-eng decision framework + make-interfaces-feel-better checklist
-8 verify          lean-flow browser checks, hallmark audit, before-after for established products
+8 verify          every viewport (360 · 390 · 844 landscape · 768 · 1280 · 1440 · 1920) with playwright-cli or
+                  agent-browser: overflow, tap targets, input zoom, screenshots looked at; then device emulation,
+                  hallmark audit, before-after for established products
 ```
 
 It orchestrates other skills, so install them too:
