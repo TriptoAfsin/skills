@@ -2,7 +2,7 @@
 name: design-flow
 description: Run a UI design from brief to shipped code in a fixed order - ask the intake questions one at a time, mock up two or three distinct directions as a live Artifact, let the user choose, lock the chosen system into DESIGN.md, then build, polish and verify. Every direction is designed for phone, tablet and desktop, and each screen size (360 to 1920, plus phone landscape) is checked in a real browser with playwright-cli, agent-browser or the user's own browser tool. Orchestrates hallmark first (direction, anti-slop, DESIGN.md; installed automatically if missing), frontend-design (implementation), emil-design-eng and make-interfaces-feel-better (polish and motion). Use when designing or redesigning a page, screen, flow, landing page, dashboard or component, when the user says "design", "mock up", "prototype", "redesign", "make it look good", "make it responsive" or "fix it on mobile", before writing any new UI, or when the user asks to update this skill.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # design-flow

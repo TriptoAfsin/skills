@@ -20,7 +20,26 @@ Go through these in order and fix what fails:
 2. Motion that stays: purpose → easing → duration, interruptible (CSS transitions over keyframes), `prefers-reduced-motion` respected, never animating from `scale(0)`.
 3. The make-interfaces-feel-better checklist: concentric radius, optical alignment, shadows over borders, tabular
    numbers, `text-wrap: balance`, hit areas ≥ 40 px, no `transition: all`, scale on press.
-4. Report using emil's review format: what changed and why, in a short list.
+4. The craft checklist below. hallmark's gates already cover the rest of the small stuff (button verbs, field
+   labels, empty states, tinted greys, sentence case, dark-mode accents, heading spacing), so don't repeat them here.
+5. Report using emil's review format: what changed and why, in a short list.
+
+### Craft checklist
+
+- **Destructive actions sit apart.** Delete goes on the opposite side from Save, as a quiet text or outline button,
+  never right next to the primary.
+- **Long text is left-aligned.** Centre only a headline or a line that doesn't wrap. When unsure, left-align.
+- **Body text is regular weight.** Bold is for headings, names and the one thing that has to stand out.
+- **Text on a coloured surface is tinted to that colour,** never pure black: dark amber text on an amber warning
+  banner, dark green on a success one.
+- **More padding on the sides than on top and bottom** for toasts, badges, chips and buttons (12 px × 24 px, not
+  16 px all round). Cap height leaves the vertical padding looking bigger than it is.
+- **Number columns are right-aligned** with `tabular-nums`, so the digits line up like an invoice. Their headers are
+  right-aligned too.
+- **Mixed text sizes on one line align on the baseline** (`align-items: baseline`), like `$24` next to `/month`.
+  Centring them makes the small text float.
+- **The landing-page CTA is a little bigger than feels normal,** within hallmark's button heights and its one-primary
+  rule. A tiny "Get started" under a huge headline looks hesitant.
 
 ## 8. Verify: `lean-flow`
 

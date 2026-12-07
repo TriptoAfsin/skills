@@ -24,7 +24,9 @@ One Artifact holds every direction, so the user compares them in one place and t
 - Mock-ups are static HTML/CSS with only the motion that matters for choosing (a hover, a hero entrance). Full motion comes after the choice.
 - Each direction defines its own tokens on a scoped root (`.dir-a { --paper: …; --accent: … }`), so the choices can't bleed into each other.
 - Use real fonts (Google Fonts) and real copy. No lorem ipsum and no grey boxes standing in for content the brief already has.
-- Run hallmark's slop test on each direction before publishing. Don't show a direction that fails it.
+- Run hallmark's slop test on each direction before publishing. Don't show a direction that fails it. Then check it
+  against the craft checklist in [handoff.md](handoff.md) (step 7): a mock-up that centres paragraphs or puts Delete
+  next to Save teaches the user the wrong design.
 - Before publishing, open each direction's mock-up file with the browser CLI at 360, 390, 768 and 1440 and run the
   checks in [responsive.md](responsive.md) (no horizontal scroll, no overflow, tap targets, readable text). Look at the
   screenshots. Fix what fails first: a direction that breaks on a phone isn't ready to be chosen.
