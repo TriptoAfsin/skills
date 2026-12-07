@@ -21,11 +21,14 @@ Only after the user has picked a direction and `DESIGN.md` is locked.
 - Follow the repo's architecture playbook and AGENTS.md. A repo's own rules beat this skill.
 - List the files you'll create or modify before editing. Deletions need a yes.
 
-## 7. Polish: `emil-design-eng` + `make-interfaces-feel-better`
+## 7. Polish: `emil-design-eng` + `animate` + `make-interfaces-feel-better`
 
 Go through these in order and fix what fails:
 1. **Should it animate at all?** (emil's decision framework). Remove motion that has no purpose.
-2. Motion that stays: purpose → easing → duration, interruptible (CSS transitions over keyframes), `prefers-reduced-motion` respected, never animating from `scale(0)`.
+2. **Build each piece of motion that stays with `animate`**, one at a time (`animate-expo` for Expo / React Native). It
+   runs purpose → tool → properties → curve and duration → interruption → exit, takes values from the repo's motion
+   tokens, and ships `prefers-reduced-motion` and hover gating with it. On an award-level brief, the signature moment
+   follows `awwwards` (`05-motion.md`) and `animate` handles the rest.
 3. The make-interfaces-feel-better checklist: concentric radius, optical alignment, shadows over borders, tabular
    numbers, `text-wrap: balance`, hit areas ≥ 40 px, no `transition: all`, scale on press.
 4. The craft checklist below. hallmark's gates already cover the rest of the small stuff (button verbs, field
