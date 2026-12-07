@@ -3,6 +3,8 @@
 Every direction is designed for phone, tablet and desktop from the start, and every screen size gets checked in a
 real browser with a CLI. A layout that only works at 1440 isn't a direction yet.
 
+This file is for the web. A native mobile or desktop app uses [native.md](native.md) instead.
+
 ## The viewport matrix
 
 | Name | Size (CSS px) | Stands for | When |

@@ -60,6 +60,8 @@ Go through these in order and fix what fails:
 ## 8. Verify: `lean-flow`
 
 - `lean-flow` → `references/verify-e2e.md`: typecheck, build, no console or hydration errors.
+- **Native app:** run [native.md](native.md) § Verify (device × appearance × text size) instead of the viewport
+  bullets below, and skip the browser-only checks (console, hydration) unless it's Electron or Tauri.
 - **Every viewport in the matrix** ([responsive.md](responsive.md)): 360, 390, 768, 1280, 1440, plus `phone-land` and
   `wide` when they apply, and 1 px either side of the repo's breakpoints. For each one: resize with the browser CLI,
   run the issue script, take a full-page screenshot and look at it. Open menus, dialogs and sheets at phone size too.
