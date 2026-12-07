@@ -1,8 +1,8 @@
 ---
 name: design-flow
-description: Run a UI design from brief to shipped code in a fixed order - ask the intake questions one at a time, mock up two or three distinct directions as a live Artifact, let the user choose, lock the chosen system into DESIGN.md, then build, polish and verify. Every direction is designed for phone, tablet and desktop, and each screen size (360 to 1920, plus phone landscape) is checked in a real browser with playwright-cli, agent-browser or the user's own browser tool. Orchestrates hallmark first (direction, anti-slop, DESIGN.md; installed automatically if missing), frontend-design (implementation), emil-design-eng and make-interfaces-feel-better (polish and motion). Use when designing or redesigning a page, screen, flow, landing page, dashboard or component, when the user says "design", "mock up", "prototype", "redesign", "make it look good", "make it responsive" or "fix it on mobile", before writing any new UI, or when the user asks to update this skill.
+description: Run a UI design from brief to shipped code in a fixed order - ask the intake questions one at a time, mock up two or three distinct directions as a live Artifact, let the user choose, lock the chosen system into DESIGN.md, then build, polish and verify. Every direction is designed for phone, tablet and desktop, and each screen size (360 to 1920) is checked in a real browser with playwright-cli, agent-browser or the user's own browser tool. Orchestrates hallmark first (direction, anti-slop, DESIGN.md; auto-installed), frontend-design and modern-web-guidance (implementation), emil-design-eng and make-interfaces-feel-better (polish and motion), plus awwwards (award-level sites) and img2threejs (3D objects) when needed. Use when designing or redesigning a page, screen, flow, landing page, dashboard or component, when the user says "design", "mock up", "prototype", "redesign", "make it look good", "make it responsive" or "fix it on mobile", before writing any new UI, or when the user asks to update this skill.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # design-flow
@@ -17,7 +17,7 @@ Nothing reaches the codebase until the user has seen it and picked it. The order
 | 3 | Mock-ups as one live Artifact | Artifact tool | [references/artifact-mockups.md](references/artifact-mockups.md) |
 | 4 | The user chooses, then iterate on the same Artifact | question UI | below |
 | 5 | Lock the system into `DESIGN.md` | `hallmark` "lock the system" | below |
-| 6–8 | Build → polish → verify | `frontend-design`, `emil-design-eng`, `make-interfaces-feel-better`, `lean-flow` | [references/handoff.md](references/handoff.md) |
+| 6–8 | Build → polish → verify | `frontend-design`, `modern-web-guidance`, `emil-design-eng`, `make-interfaces-feel-better`, `lean-flow` (+ `awwwards`, `img2threejs` when the brief calls for them) | [references/handoff.md](references/handoff.md) |
 | 2–8 | Responsive: phone, tablet, desktop in every step, checked with a browser CLI | `playwright-cli` / `agent-browser` / the user's tool | [references/responsive.md](references/responsive.md) |
 
 ## Skills it hands off to: check, install if missing
@@ -31,6 +31,7 @@ source before using it, and say so in one line:
 |---|---|---|
 | `hallmark` (required) | 2, 5, 8 | `npx skills add nutlope/hallmark -g -y` |
 | `frontend-design` | 6 | `npx skills add anthropics/skills --skill frontend-design -g -y` |
+| `modern-web-guidance` | 6 | `npx skills add GoogleChrome/modern-web-guidance -g -y` |
 | `emil-design-eng` | 7 | `npx skills add emilkowalski/skill -g -y` |
 | `make-interfaces-feel-better` | 7 | `npx skills add jakubkrehel/make-interfaces-feel-better -g -y` |
 | `lean-flow` | 8 | `npx skills add TriptoAfsin/skills --skill lean-flow -g -y` |
@@ -38,6 +39,20 @@ source before using it, and say so in one line:
 A skill installed in the middle of a session may only load in the next one. If it isn't available yet, read its
 `SKILL.md` from the install folder and follow it directly. If an install fails (offline, blocked), say so and carry
 on with the step by hand, but never skip hallmark's slop test.
+
+### Optional handoffs: only when the brief calls for them
+
+| Skill | When | Install (only when it's needed) |
+|---|---|---|
+| `awwwards` | Intake Q4 answered "Award-level showcase" | `npx skills add SandroHub013/awwwards-skill -g -y` |
+| `img2threejs` | The chosen direction needs a 3D object rebuilt from a reference image (a product hero, a mascot) | `npx --yes img2threejs@latest install` |
+
+- **`awwwards`** brings its concept statement and **one signature moment** into step 2 (each direction names its
+  signature moment, with its phone and reduced-motion versions), its stack and scroll guidance into step 6, and its
+  performance budget, anti-pattern list and self-score into step 8. hallmark still owns the directions, the tokens
+  and the slop test. When the two disagree, hallmark's restraint wins everywhere except the one signature moment.
+- **`img2threejs`** builds only that one object, in step 6, after the choice. The direction's mock-up uses a still of
+  the reference image as a stand-in. Don't use it for abstract backgrounds or shader effects; those stay in the build.
 
 ## 0. Pre-flight
 

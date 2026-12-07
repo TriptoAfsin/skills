@@ -10,6 +10,14 @@ Only after the user has picked a direction and `DESIGN.md` is locked.
 - Mobile-first, with the repo's breakpoints. Follow the build checklist in [responsive.md](responsive.md) (`min-width: 0`,
   `dvh`, safe areas, 16 px inputs, image sizes, tables on phones). Check the phone layout in the browser while building,
   not only at the end.
+- **Before building each component, search `modern-web-guidance`** for the platform way to do it (dialog, popover,
+  table, form, custom select, view transition, scroll-driven animation): `npx -y modern-web-guidance@latest search
+  "<2–5 word query>"`, then `retrieve` the match. Prefer the native feature it points to over a hand-made one or a
+  new dependency, unless the repo's design system already ships that component (reuse wins).
+- **Award-level brief:** build the signature moment with `awwwards` (`references/05-motion.md`, `06-stack.md`,
+  `07-scroll.md`, and `08-webgl.md` only if the concept is spatial). Stay within its performance budget while building, not only at the end.
+- **A 3D object from a reference image:** hand that object to `img2threejs` and drop its output into the page. The
+  rest of the page is built here as usual.
 - Follow the repo's architecture playbook and AGENTS.md. A repo's own rules beat this skill.
 - List the files you'll create or modify before editing. Deletions need a yes.
 
@@ -50,6 +58,9 @@ Go through these in order and fix what fails:
   Then one pass with real device emulation (`playwright-cli open --device="iPhone 15"` or `agent-browser set device`).
 - Report a viewport × result table and attach the phone and desktop screenshots.
 - `hallmark audit` on the result: the slop test must still pass after the port.
+- **Award-level brief:** run `awwwards` → `references/15-audit.md` (measured, throttled) and
+  `14-anti-patterns.md`, then score with `01-scoring.md`. Report the per-criterion score and the top three fixes. It
+  isn't done while a RED anti-pattern remains or the predicted score is under 7.0.
 - Compare against the chosen Artifact. Note any intentional differences.
 - For an established product: run `before-after` and attach the image to the PR or message.
 - Clean up servers and browsers (`lean-flow` → cleanup).

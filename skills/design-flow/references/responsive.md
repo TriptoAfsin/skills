@@ -17,7 +17,7 @@ real browser with a CLI. A layout that only works at 1440 isn't a direction yet.
 
 If the repo or `DESIGN.md` defines its own breakpoints (Tailwind `screens`, CSS custom media), also check 1 px on
 either side of each one (for Tailwind `md`: 767 and 768). Breaks hide at the edges, not in the middle.
-If the brief says the audience is mostly on phones (intake Q2 or Q5), the phone is the primary design and desktop is the adaptation.
+If the brief says the audience is mostly on phones (intake Q2 or Q6), the phone is the primary design and desktop is the adaptation.
 
 ## While designing (steps 2–4)
 

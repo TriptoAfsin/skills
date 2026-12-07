@@ -5,7 +5,7 @@ One Artifact holds every direction, so the user compares them in one place and t
 
 ## Page structure
 
-1. **Brief**: the six-line brief from intake.
+1. **Brief**: the seven-line brief from intake.
 2. **Direction switcher**: tabs or a segmented control (A / B / C) with each direction's name, plus a side-by-side "Compare" view on wide screens.
 3. **For each direction**:
    - the mock-up itself at **phone (390), tablet (768) and desktop (1440)**, using real content. Render each size in
