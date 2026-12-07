@@ -13,7 +13,8 @@ say which answer you took from where. Each answer can change or remove the next 
 | 5 | **Any references?** | "I'll paste a URL or screenshot" · "Use the existing site" · "No references, surprise me" | Already attached (then ask: study it, or treat it as loose inspiration?) |
 | 6 | **Where is it used most?** | Mostly phones (design phone-first) · Mostly desktop · Both equally (Recommended when unknown) · Also tablets or big screens (dashboards, kiosks) | Analytics, the brief or the existing product make it clear |
 | 7 | **Must-haves and no-gos** | Common ones for the brief (dark mode, Bangla support, a specific brand colour, no stock photos, must work one-handed on a phone) | Nothing is likely to be ruled in or out |
-| 8 | **How many directions?** | 3 directions (Recommended) · 2 directions · 1 refined direction (when the system is fixed) | The system is fixed: then default to 2 layout variants |
+| 8 | **Stack and styling** (new projects only) | Fit the options to the platform, recommended first from Q1 and Q4. **Web:** Tailwind v4 (Recommended for apps, dashboards and React/Next with shadcn) · Vanilla CSS with custom properties (Recommended for landing, marketing, static and award-level sites) · Something else (CSS Modules, Panda, UnoCSS…). **Mobile app:** Expo / React Native with NativeWind, StyleSheet or Unistyles/Tamagui · Native (SwiftUI, Jetpack Compose) · Flutter. **Desktop app:** Tauri or Electron (then the web styling options) · Native (SwiftUI/AppKit, WinUI, GTK) | The repo already has a stack and styling (`package.json`, `app.json`, a Tailwind config or `@import "tailwindcss"`, NativeWind, a theme file, `.xcodeproj`, `build.gradle`, `pubspec.yaml`, existing stylesheets): follow it, never switch, and say what you found |
+| 9 | **How many directions?** | 3 directions (Recommended) · 2 directions · 1 refined direction (when the system is fixed) | The system is fixed: then default to 2 layout variants |
 
 ## "Go ahead" or no answer
 
@@ -22,5 +23,5 @@ editorial tone, no references"), and move on to the directions. Don't ask again.
 
 ## After intake
 
-Write a seven-line brief (what, who, action, tone, ambition, primary devices, constraints) at the top of the Artifact so the user sees what the
+Write a seven-line brief (what, who, action, tone, ambition, primary devices, constraints; plus stack and styling on a new project) at the top of the Artifact so the user sees what the
 directions are answering.

@@ -6,6 +6,11 @@ Only after the user has picked a direction and `DESIGN.md` is locked.
 
 - Port the chosen mock-up into the repo's own stack, tokens and components (shadcn primitives, Tailwind theme, CSS
   variables). Don't paste the mock-up's HTML wholesale.
+- **Stack and styling:** an existing repo keeps what it has, never switched. A new project uses the intake Q8 answer
+  and maps the `DESIGN.md` tokens into it: Tailwind v4 in `@theme` (hallmark's `export-formats.md` § Tailwind v4,
+  which covers the `--spacing-*` trap), vanilla CSS as custom properties in `tokens.css` with `@layer`, NativeWind in
+  its Tailwind theme, React Native `StyleSheet` / Unistyles in one theme object, SwiftUI / Compose / Flutter in the
+  platform's theme (asset colours, `MaterialTheme`, `ThemeData`). Same tokens, the platform's own place for them.
 - Every colour, radius and font comes from the `DESIGN.md` tokens, never a raw hex in a component.
 - Mobile-first, with the repo's breakpoints. Follow the build checklist in [responsive.md](responsive.md) (`min-width: 0`,
   `dvh`, safe areas, 16 px inputs, image sizes, tables on phones). Check the phone layout in the browser while building,
