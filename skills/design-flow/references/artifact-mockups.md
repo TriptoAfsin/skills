@@ -22,6 +22,7 @@ One Artifact holds every direction, so the user compares them in one place and t
 ## Rules
 
 - Mock-ups are static HTML/CSS with only the motion that matters for choosing (a hover, a hero entrance). Full motion comes after the choice.
+  An animated product demo shows its first frame and its beat list ([product-demo.md](product-demo.md)).
 - Each direction defines its own tokens on a scoped root (`.dir-a { --paper: …; --accent: … }`), so the choices can't bleed into each other.
 - Use real fonts (Google Fonts) and real copy. No lorem ipsum and no grey boxes standing in for content the brief already has.
 - Run hallmark's slop test on each direction before publishing. Don't show a direction that fails it. Then check it

@@ -23,6 +23,8 @@ Only after the user has picked a direction and `DESIGN.md` is locked.
   `07-scroll.md`, and `08-webgl.md` only if the concept is spatial). Stay within its performance budget while building, not only at the end.
 - **A 3D object from a reference image:** hand that object to `img2threejs` and drop its output into the page. The
   rest of the page is built here as usual.
+- **An animated product demo in the page:** plan and build it with [product-demo.md](product-demo.md). A video file
+  goes to `product-promo` instead.
 - Follow the repo's architecture playbook and AGENTS.md. A repo's own rules beat this skill.
 - List the files you'll create or modify before editing. Deletions need a yes.
 
@@ -66,6 +68,7 @@ Go through these in order and fix what fails:
   `wide` when they apply, and 1 px either side of the repo's breakpoints. For each one: resize with the browser CLI,
   run the issue script, take a full-page screenshot and look at it. Open menus, dialogs and sheets at phone size too.
   Then one pass with real device emulation (`playwright-cli open --device="iPhone 15"` or `agent-browser set device`).
+- **Animated product demo:** also check every transition midpoint and the loop seam ([product-demo.md](product-demo.md) § Verify).
 - Report a viewport × result table and attach the phone and desktop screenshots.
 - `hallmark audit` on the result: the slop test must still pass after the port.
 - **Award-level brief:** run `awwwards` → `references/15-audit.md` (measured, throttled) and

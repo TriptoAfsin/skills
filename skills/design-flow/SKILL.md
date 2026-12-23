@@ -2,7 +2,7 @@
 name: design-flow
 description: Run a UI design from brief to shipped code in a fixed order - ask intake questions one at a time, mock up two or three distinct directions as a live Artifact, let the user choose, lock the chosen system into DESIGN.md, then build, polish and verify. Every direction is designed for phone, tablet and desktop, and each screen size (360 to 1920) is checked in a real browser with playwright-cli, agent-browser or the user's browser tool. Orchestrates hallmark first (direction, anti-slop, DESIGN.md; auto-installed), frontend-design and modern-web-guidance (implementation), emil-design-eng, animate and make-interfaces-feel-better (polish and motion), plus awwwards (award-level sites) and img2threejs (3D objects) when needed. Use when designing or redesigning a page, screen, flow, landing page, dashboard or component, when the user says "design", "mock up", "prototype", "redesign", "make it look good", "make it responsive" or "fix it on mobile", before writing any new UI, or when the user asks to update this skill.
 metadata:
-  version: "1.6.0"
+  version: "1.7.0"
 ---
 
 # design-flow
@@ -20,6 +20,7 @@ Nothing reaches the codebase until the user has seen it and picked it. The order
 | 6–8 | Build → polish → verify | `frontend-design`, `modern-web-guidance`, `emil-design-eng`, `animate`, `make-interfaces-feel-better`, `lean-flow` (+ `awwwards`, `img2threejs` when the brief calls for them) | [references/handoff.md](references/handoff.md) |
 | 2–8 | Responsive: phone, tablet, desktop in every step, checked with a browser CLI | `playwright-cli` / `agent-browser` / the user's tool | [references/responsive.md](references/responsive.md) |
 | 2–8 | Native mobile or desktop app: device matrix, platform conventions, simulator and emulator checks (replaces the browser matrix) | `adb`, `xcrun simctl`, EAS Simulator, `agent-browser` for Electron | [references/native.md](references/native.md) |
+| 3–8 | Animated product demo in a hero or section (only when the direction has one): beats, build, loop checks | `animate`, `hallmark` | [references/product-demo.md](references/product-demo.md) |
 
 ## Skills it hands off to: check, install if missing
 
