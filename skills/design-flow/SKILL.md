@@ -1,8 +1,8 @@
 ---
 name: design-flow
-description: Run a UI design from brief to shipped code in a fixed order - ask intake questions one at a time, mock up two or three distinct directions as a live Artifact, let the user choose, lock the chosen system into DESIGN.md, then build, polish and verify. Every direction is designed for phone, tablet and desktop, and each screen size (360 to 1920) is checked in a real browser with playwright-cli, agent-browser or the user's browser tool. Orchestrates hallmark first (direction, anti-slop, DESIGN.md; auto-installed), frontend-design and modern-web-guidance (implementation), emil-design-eng, animate and make-interfaces-feel-better (polish and motion), plus awwwards (award-level sites) and img2threejs (3D objects) when needed. Use when designing or redesigning a page, screen, flow, landing page, dashboard or component, when the user says "design", "mock up", "prototype", "redesign", "make it look good", "make it responsive" or "fix it on mobile", before writing any new UI, or when the user asks to update this skill.
+description: Run a UI design from brief to shipped code in a fixed order - ask intake questions one at a time, mock up two or three distinct directions as a live Artifact, let the user choose, lock the chosen system into DESIGN.md, then build, polish and verify. Every direction is designed for phone, tablet and desktop, and each screen size (320 to 1920) is checked in a real browser with playwright-cli, agent-browser or the user's browser tool. Orchestrates hallmark first (direction, anti-slop, DESIGN.md; auto-installed), frontend-design and modern-web-guidance (implementation), emil-design-eng, animate and make-interfaces-feel-better (polish and motion), plus awwwards (award-level sites) and img2threejs (3D objects) when needed. Use when designing or redesigning a page, screen, flow, landing page, dashboard or component, when the user says "design", "mock up", "prototype", "redesign", "make it look good", "make it responsive" or "fix it on mobile", before writing any new UI, or when the user asks to update this skill.
 metadata:
-  version: "1.7.0"
+  version: "1.8.0"
 ---
 
 # design-flow
@@ -20,6 +20,7 @@ Nothing reaches the codebase until the user has seen it and picked it. The order
 | 6–8 | Build → polish → verify | `frontend-design`, `modern-web-guidance`, `emil-design-eng`, `animate`, `make-interfaces-feel-better`, `lean-flow` (+ `awwwards`, `img2threejs` when the brief calls for them) | [references/handoff.md](references/handoff.md) |
 | 2–8 | Responsive: phone, tablet, desktop in every step, checked with a browser CLI | `playwright-cli` / `agent-browser` / the user's tool | [references/responsive.md](references/responsive.md) |
 | 2–8 | Native mobile or desktop app: device matrix, platform conventions, simulator and emulator checks (replaces the browser matrix) | `adb`, `xcrun simctl`, EAS Simulator, `agent-browser` for Electron | [references/native.md](references/native.md) |
+| 3–8 | States: loading, empty, error, repeat clicks, keyboard. Shown in app mock-ups, built, then triggered in the browser | `playwright-cli` / `agent-browser` | [references/states.md](references/states.md) |
 | 3–8 | Animated product demo in a hero or section (only when the direction has one): beats, build, loop checks | `animate`, `hallmark` | [references/product-demo.md](references/product-demo.md) |
 
 ## Skills it hands off to: check, install if missing
@@ -49,6 +50,7 @@ on with the step by hand, but never skip hallmark's slop test.
 |---|---|---|
 | `awwwards` | Intake Q4 answered "Award-level showcase" | `npx skills add SandroHub013/awwwards-skill -g -y` |
 | `img2threejs` | The chosen direction needs a 3D object rebuilt from a reference image (a product hero, a mascot) | `npx --yes img2threejs@latest install` |
+| `table-behaviors`, `data-formatting`, `date-craft`, `focus-flow`, `interaction-states` | Spreadsheet-like grids, several locales, date ranges, keyboard-heavy apps, scanning old code for dead controls | [references/states.md](references/states.md) § Optional specialists |
 
 - **`awwwards`** brings its concept statement and **one signature moment** into step 2 (each direction names its
   signature moment, with its phone and reduced-motion versions), its stack and scroll guidance into step 6, and its
@@ -104,6 +106,7 @@ do/don't). If `DESIGN.md` already exists, propose the diff and apply it only on 
   and the mock-ups are rendered with a browser CLI at those sizes before the Artifact is published (step 3). After the
   build, the full viewport matrix is checked at step 8. Never call a design done with an unchecked viewport, and if no
   browser tool can run, say which viewports weren't checked.
+- **A design is checked in use, not only at rest.** Trigger each state the page has ([references/states.md](references/states.md)) before calling it done.
 - For established products, finish with a `before-after` image.
 
 ## Updating this skill

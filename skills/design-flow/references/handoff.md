@@ -11,6 +11,7 @@ Only after the user has picked a direction and `DESIGN.md` is locked.
   which covers the `--spacing-*` trap), vanilla CSS as custom properties in `tokens.css` with `@layer`, NativeWind in
   its Tailwind theme, React Native `StyleSheet` / Unistyles in one theme object, SwiftUI / Compose / Flutter in the
   platform's theme (asset colours, `MaterialTheme`, `ThemeData`). Same tokens, the platform's own place for them.
+- Build the states with the screen, not after it: [states.md](states.md) § While building.
 - Every colour, radius and font comes from the `DESIGN.md` tokens, never a raw hex in a component.
 - Mobile-first, with the repo's breakpoints. Follow the build checklist in [responsive.md](responsive.md) (`min-width: 0`,
   `dvh`, safe areas, 16 px inputs, image sizes, tables on phones). Check the phone layout in the browser while building,
@@ -37,7 +38,8 @@ Go through these in order and fix what fails:
    tokens, and ships `prefers-reduced-motion` and hover gating with it. On an award-level brief, the signature moment
    follows `awwwards` (`05-motion.md`) and `animate` handles the rest.
 3. The make-interfaces-feel-better checklist: concentric radius, optical alignment, shadows over borders, tabular
-   numbers, `text-wrap: balance`, hit areas ≥ 40 px, no `transition: all`, scale on press.
+   numbers, `text-wrap: balance`, hit areas ≥ 40 px, no `transition: all`, scale on press (use `0.97`, as emil and
+   `animate` do, not its `0.96`; a repo token wins).
 4. The craft checklist below. hallmark's gates already cover the rest of the small stuff (button verbs, field
    labels, empty states, tinted greys, sentence case, dark-mode accents, heading spacing), so don't repeat them here.
 5. Report using emil's review format: what changed and why, in a short list.
@@ -64,10 +66,11 @@ Go through these in order and fix what fails:
 - `lean-flow` → `references/verify-e2e.md`: typecheck, build, no console or hydration errors.
 - **Native app:** run [native.md](native.md) § Verify (device × appearance × text size) instead of the viewport
   bullets below, and skip the browser-only checks (console, hydration) unless it's Electron or Tauri.
-- **Every viewport in the matrix** ([responsive.md](responsive.md)): 360, 390, 768, 1280, 1440, plus `phone-land` and
+- **Every viewport in the matrix** ([responsive.md](responsive.md)): 320, 360, 390, 768, 1280, 1440, plus `phone-land` and
   `wide` when they apply, and 1 px either side of the repo's breakpoints. For each one: resize with the browser CLI,
   run the issue script, take a full-page screenshot and look at it. Open menus, dialogs and sheets at phone size too.
   Then one pass with real device emulation (`playwright-cli open --device="iPhone 15"` or `agent-browser set device`).
+- **Every state the page has:** trigger it in the browser ([states.md](states.md) § Trigger every state).
 - **Animated product demo:** also check every transition midpoint and the loop seam ([product-demo.md](product-demo.md) § Verify).
 - Report a viewport × result table and attach the phone and desktop screenshots.
 - `hallmark audit` on the result: the slop test must still pass after the port.

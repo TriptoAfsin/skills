@@ -13,6 +13,7 @@ One Artifact holds every direction, so the user compares them in one place and t
      fit, so the direction's real media queries fire. A phone frame drawn in CSS inside a wide page shows the desktop
      layout squeezed, not the phone layout
    - a size switcher (Phone · Tablet · Desktop · All) so the user can view one size large or all three side by side
+   - for an app screen or flow: a state switcher (Filled · Empty · Error) on the key screen ([states.md](states.md))
    - the **reflow** line: what stacks, collapses or hides on phone and tablet
    - hallmark's preview bullets: macrostructure · theme (palette + type) · sections · motion
    - one line on why it fits the brief, and one line on what it trades away

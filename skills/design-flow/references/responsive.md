@@ -9,6 +9,7 @@ This file is for the web. A native mobile or desktop app uses [native.md](native
 
 | Name | Size (CSS px) | Stands for | When |
 |---|---|---|---|
+| `min` | 320×640 | a 1280 window zoomed to 400%, the smallest phones | always: overflow check only |
 | `xs` | 360×740 | small Android, the narrowest common phone | always |
 | `phone` | 390×844 | iPhone 13–16, the main mobile target | always |
 | `phone-land` | 844×390 | phone held sideways: short height, sticky headers eat the screen | flows, forms, anything with a fixed header or full-height hero |
@@ -41,7 +42,13 @@ Mobile-first CSS (`min-width` queries upward), using the repo's breakpoints and 
 - `100dvh` / `100svh` instead of `100vh`, and `env(safe-area-inset-*)` for anything fixed to the screen edge.
 - Inputs at `font-size: 16px` or more, so iOS doesn't zoom on focus. The right `type` and `inputmode` on each.
 - Images with `width`/`height` or `aspect-ratio` (no layout shift), `srcset`/`sizes` or the framework's image component.
-- Tables: a card layout or a scroll container with a visible edge on phones, never a page that scrolls sideways.
+- A component that sits in more than one place (card, table, form) responds to its **container** (`@container`), not the
+  window. Only the page shell uses the viewport.
+- With no repo breakpoints, put one where the content stops fitting (a label wraps, a column crushes), not at a device width.
+- A fixed bottom bar or composer stays above the phone keyboard: `interactive-widget=resizes-content` for Android,
+  `visualViewport` for iOS.
+- Tables on phones: stack each row so its key values (name, amount, status) show without scrolling. Use a scroll container
+  with a visible edge only for wide comparison tables, with the name column pinned. The page itself never scrolls sideways.
 - Load `mobile-native` when it's a web app people will use on a phone (tap highlight, sticky hover, pull-to-refresh, notch).
 
 ## Verify with a CLI (steps 3 and 8)
