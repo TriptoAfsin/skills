@@ -1,8 +1,8 @@
 ---
 name: lean-flow
-description: House rules for the dev loop around the code - GitHub CLI (PRs, releases, CI, advisories), verification and E2E (playwright-cli, agent-browser or the user's browser tool), Railway, Cloudflare wrangler, Supabase and any other platform CLI (pick the user's tool, sort read/write/destructive, pin the target, dry-run first, secrets by name only), reusing existing components, functions and the design system before creating new ones, cleaning up dev servers, browsers and containers, and a configurable Done / Left / Blocked summary at the end. Use when running gh or any platform CLI (Vercel, Stripe, EAS), opening a PR or release, checking CI, verifying a change in the browser, writing or running E2E tests, deploying, setting env vars or secrets, reading logs, running migrations, choosing which tool to use, writing or changing code in an existing codebase, finishing a task that started servers or containers, wrapping up any dev task, or when the user asks to update this skill.
+description: House rules for the dev loop around the code - GitHub CLI (PRs, review comments, releases, CI, advisories), verification and E2E in the user's browser tool, debugging from a reproduced bug to a proven fix, Railway, Cloudflare wrangler, Supabase and any other platform CLI (pin the target, dry-run first, secrets by name only), reusing existing components and the design system before creating new ones, cleaning up servers, browsers and containers, and a Done / Left / Blocked summary. Use when running gh or any platform CLI (Vercel, Stripe, EAS), opening a PR or release, checking CI, answering PR comments, fixing a bug or failing test, refactoring, claiming a speedup, verifying a change in the browser, writing or running E2E tests, deploying, setting env vars or secrets, reading logs, running migrations, choosing which tool to use, writing or changing code in an existing codebase, finishing a task that started servers or containers, wrapping up any dev task, or when the user asks to update this skill.
 metadata:
-  version: "1.1.2"
+  version: "1.2.0"
 ---
 
 # lean-flow
@@ -13,14 +13,16 @@ These are the house rules. The command details live in the vendor skills (`playw
 | Doing | Read |
 |---|---|
 | Anything with `gh`: PRs, releases, CI, issues, API, advisories | [references/github.md](references/github.md) |
-| Checking a change works: typecheck, unit, build, browser, E2E | [references/verify-e2e.md](references/verify-e2e.md) |
+| Checking a change works: typecheck, unit, build, browser, E2E, what else it could break, speed claims | [references/verify-e2e.md](references/verify-e2e.md) |
+| Fixing a bug or a failing test | [references/debug.md](references/debug.md) |
 | Railway: deploy, logs, variables, services | [references/railway.md](references/railway.md) |
 | Cloudflare: Workers, Pages, D1, R2, KV, secrets, deploys | [references/cloudflare.md](references/cloudflare.md) |
 | Supabase: local stack, migrations, `--remote`, secrets, edge functions | [references/supabase.md](references/supabase.md) |
 | Choosing between tools (e.g. playwright-cli vs agent-browser), or any other CLI (Vercel, Stripe, EAS, cloud, Docker ...) | [references/cli.md](references/cli.md) |
-| Writing code: reusing existing components, functions, classes and the design system | [references/reuse.md](references/reuse.md) |
-| Finishing a task that started servers, browsers or containers | [references/cleanup.md](references/cleanup.md) |
+| Writing code: reusing existing components, functions, classes and the design system; refactoring safely | [references/reuse.md](references/reuse.md) |
+| Finishing a task that started servers, browsers or containers, or removing worktrees | [references/cleanup.md](references/cleanup.md) |
 | Ending a task (or stopping partway): the ✅ Done / ⏳ Left / 🚧 Blocked summary, and how to change its format | [references/report.md](references/report.md) |
+| Optional: generating a verify skill for a repo, stopping a repeated mistake | [references/handoffs.md](references/handoffs.md) |
 
 ## Always
 

@@ -7,7 +7,7 @@ suppress a lint or type error, or weaken a check, just to get a pass.
 
 1. **Static:** typecheck (`tsc --noEmit`, `bun run typecheck`) and lint, both at zero errors.
 2. **Unit tests:** whatever the repo uses (`vitest`, `bun test`, `jest`, `pytest`, `cargo test`). A bug fix gets a test that
-   would have caught it. Check whether a git hook runs the tests; often none does, so run them yourself.
+   would have caught it, seen failing before the fix ([debug.md](debug.md)). Check whether a git hook runs the tests; often none does, so run them yourself.
 3. **Build:** must pass. In Next.js, watch for a route flipping from static `○` to dynamic `ƒ`, and the build must pass with an unreachable `DATABASE_URL`.
 4. **Browser:** see below.
 5. **E2E:** if the repo has a suite (`bunx playwright test`, `bun test:e2e`), run it for the flows you touched.
@@ -25,6 +25,18 @@ Chrome DevTools MCP or similar. If more than one is available and nothing says w
 - New pages or hero changes: CLS < 0.1 (a `PerformanceObserver` on `layout-shift` over the first 5 s).
 - Pages that receive ad traffic: also load them with `?utm_campaign=x&fbclid=y`, since hydration mismatches often show up only then.
 - UI changes on an established product: `before-after` skill.
+
+## Blast radius
+
+Only for auth, billing, data shapes (DB, API, cached or queued data) and code used across the app. Name the one fact
+that makes the change safe ("nothing else reads this column") and **prove it by running something**: a short script or
+test on the real code. Look where a symbol search can't: JSON, DB columns, feature flags, webhooks, other services.
+Report the fact as proven or **unproven**, with any real risks.
+
+## Performance claims
+
+Before saying "faster": same build type and data on both sides, 3 alternating runs each (5 if it's close), and check
+the work really happened without errors. Report the median and range. A gap smaller than the spread is no difference.
 
 ## Writing E2E tests
 

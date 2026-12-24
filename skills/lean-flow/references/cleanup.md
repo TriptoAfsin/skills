@@ -26,7 +26,10 @@ Run it again at the end and compare. Anything that was already running is mine: 
    Keep volumes unless they were throwaway test data you created. Never run `docker system prune` without asking.
 4. **Test data:** remove throwaway databases (e.g. `.data/pglite-verify*`), test rows and test sheet tabs.
 5. **Scratch files** in the repo: delete them, since they belong in the scratchpad.
-6. **Worktrees:** once merged, run `git worktree remove <path>`, but only if `git status` there is clean. Never force it.
+6. **Worktrees:** take the paths from `git worktree list`, never from memory. Remove one (`git worktree remove <path>`)
+   only when all three are true: it's merged, `git status` there is clean, and no other session is using it. After a
+   squash merge `git branch --merged` misses it, so check `gh pr list --head <branch> --state merged`. Uncommitted or
+   unpushed work: show it and ask. Never use `--force`.
 
 ## Build artifacts
 

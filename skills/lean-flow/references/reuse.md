@@ -34,7 +34,14 @@ If the repo has one (a `DESIGN.md`, a theme file, Tailwind config, CSS variables
   existing one).
 - A new component goes where its siblings live and follows their file, naming, props and styling conventions.
 
-## 4. Report it
+## 4. Refactoring
+
+- **Renames and moves:** typecheck, and search strings, docs and config for the old name.
+- **Logic changes shape:** first pin today's behaviour with a test or a recorded output, then move in small steps.
+- Migrate every caller and delete the old path in the same change. Ask first if anything outside the repo uses it.
+- A bug you find on the way gets its own commit.
+
+## 5. Report it
 
 In the end-of-task summary, name what you reused (`used <Select> from components/ui/select.tsx`) and anything new you
 had to create, with the reason.
